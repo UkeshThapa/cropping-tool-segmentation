@@ -1,0 +1,20 @@
+Metadata-Version: 2.1
+Name: cropping-tool
+Version: 0.0.1
+Summary: This package can segment the lungs from the xray and crop the lung part and also provide the coordinate in csv file
+Home-page: 
+Author: Ukesh Thapa
+Author-email: yukeshthapa8@gmail.com
+Project-URL: Bug Tracker, 
+Classifier: Programming Language :: Python :: 3
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+
+1. py -m pip install --upgrade pip
+2. py -m pip install --upgrade build
+3. py -m build
+4. py -m pip install --upgrade twine
+5. py -m twine upload --repository testpypi dist/*

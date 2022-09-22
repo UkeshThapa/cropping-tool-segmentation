@@ -1,0 +1,10 @@
+LICENSE
+README.md
+pyproject.toml
+setup.cfg
+src/cropping_tool/__init__.py
+src/cropping_tool/main.py
+src/cropping_tool.egg-info/PKG-INFO
+src/cropping_tool.egg-info/SOURCES.txt
+src/cropping_tool.egg-info/dependency_links.txt
+src/cropping_tool.egg-info/top_level.txt
