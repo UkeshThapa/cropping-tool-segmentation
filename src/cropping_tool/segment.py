@@ -3,17 +3,19 @@ import torch
 import argparse
 import cv2
 from tqdm import tqdm 
-from scipy.special import softmax 
+from scipy.special import softmax
+import multiprocessing
 import numpy as np
-from modeling.deeplab import *
-from dataloaders import make_data_loader
-from modeling.sync_batchnorm.replicate import patch_replication_callback
+from cropping_tool.modeling.deeplab import DeepLab
+from cropping_tool.dataloaders import make_data_loader
+from cropping_tool.modeling.sync_batchnorm.replicate import patch_replication_callback
 
 class Segment():
-        def __init__(self,paths):
+        def __init__(self,paths,model_paths):
+                self.model_paths = model_paths
                 parser = argparse.ArgumentParser(description="Inference For Best Model")
                 parser.add_argument('--batch_size', type=int, default=1)
-                parser.add_argument('--paths', type=int, default=paths)        
+                parser.add_argument('--paths', type=str, default=paths)        
                 parser.add_argument('--no-cuda', action='store_true', default=False, help='disables CUDA training')
                 parser.add_argument('--gpu-ids', type=str, default='0',
                         help='use which gpu to train, must be a \
@@ -28,7 +30,7 @@ class Segment():
         def load_model(self):
 
                         
-                LOAD_PATH_MODEL = f'./model/model_best.pth.tar' 
+                LOAD_PATH_MODEL = f'{self.model_paths}' 
         
                 if os.path.isdir('./segment_mask') is False:         
                         os.mkdir('./segment_mask')
@@ -57,24 +59,14 @@ class Segment():
                 model = torch.nn.DataParallel(model, device_ids=[0])
                 patch_replication_callback(model)
                 model = model.cuda()
-
-                checkpoint = torch.load(LOAD_PATH_MODEL)
-
-                start_epoch = checkpoint['epoch']
-                
+                checkpoint = torch.load(LOAD_PATH_MODEL)           
                 model.module.load_state_dict(checkpoint['state_dict'])
-
-
                 model.eval()
-
                 tbar = tqdm(test_loader, desc='\r')
-
                 for i, sample in enumerate(tbar):
-
                         image = sample['image'] 
                         image_names = sample['image_name']  
                         image = image.cuda()
-
                         with torch.no_grad():
                                 output = model(image)
                                 output = output.data.cpu().numpy()  
@@ -101,10 +93,7 @@ class Segment():
                         cv2.imwrite(SAVE_PATH_MODEL_OUTPUT+'\\' + name+'.png' ,gray_image,[cv2.IMWRITE_PNG_BILEVEL, 1])
 
 
-                                
+                        
 
-
-
-
-
-
+if __name__ == '__main__':    
+   multiprocessing.freeze_support()

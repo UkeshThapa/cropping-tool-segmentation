@@ -5,7 +5,7 @@ from PIL import Image
 import numpy as np
 from torch.utils.data import Dataset
 from torchvision import transforms
-from dataloaders import custom_transforms as tr
+from cropping_tool.dataloaders import custom_transforms as tr
 
 
 class u5dataset(Dataset):
@@ -14,8 +14,17 @@ class u5dataset(Dataset):
 
     def __init__(self, args):    
         self.args = args
-        self.im_ids = glob.glob(f"{self.args.paths}/*")
-        self.images = os.listdir(self.args.paths) 
+        self.im_ids = []
+        self.images = []
+
+        for i in os.listdir(self.args.paths):
+            # logic
+            _image = os.path.join(self.args.paths, i)
+            self.im_ids.append(i)
+            self.images.append(_image)
+
+        
+ 
 
 
     def __len__(self):
