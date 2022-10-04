@@ -4,3 +4,4 @@ dist/
 test.py
 model/
 build/
+testing_dataset/

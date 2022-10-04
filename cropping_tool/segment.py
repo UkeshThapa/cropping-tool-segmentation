@@ -74,7 +74,7 @@ class Segment():
                         pred = np.argmax(pred, axis= 0)
 
                         name ,_,_ = image_names[0].partition('.')
-                        img = cv2.imread(f"{gt_paths}\\{name}.png")
+                        img = cv2.imread(f"{gt_paths}\\{image_names[0]}")
 
                         h,w,c = img.shape 
 
