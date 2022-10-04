@@ -1,4 +1,4 @@
-src/cropping_tool.egg-info/
+cropping_tool.egg-info/
 env/
 dist/
 test.py
