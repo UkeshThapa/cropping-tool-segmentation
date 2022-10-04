@@ -4,7 +4,6 @@ import argparse
 import cv2
 from tqdm import tqdm 
 from scipy.special import softmax
-import multiprocessing
 import numpy as np
 from cropping_tool.modeling.deeplab import DeepLab
 from cropping_tool.dataloaders import make_data_loader
@@ -74,12 +73,7 @@ class Segment():
                         pred = softmax(pred, axis=0)
                         pred = np.argmax(pred, axis= 0)
 
-                        # pred = Image.fromarray((pred))
                         name ,_,_ = image_names[0].partition('.')
-
-                # UPDATED BY UKESH
-
-
                         img = cv2.imread(f"{gt_paths}\\{name}.png")
 
                         h,w,c = img.shape 
@@ -93,7 +87,3 @@ class Segment():
                         cv2.imwrite(SAVE_PATH_MODEL_OUTPUT+'\\' + name+'.png' ,gray_image,[cv2.IMWRITE_PNG_BILEVEL, 1])
 
 
-                        
-
-if __name__ == '__main__':    
-   multiprocessing.freeze_support()
