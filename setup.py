@@ -34,6 +34,6 @@ setup(
         "Operating System :: Unix",
         "Operating System :: Microsoft :: Windows",
     ],
-    python_requires='>=5',
+    python_requires='<=5',
 
 )
